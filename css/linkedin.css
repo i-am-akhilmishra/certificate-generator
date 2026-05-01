@@ -1,215 +1,307 @@
-* {
-  margin: 0;
-  padding: 0;
-}
-.main-content {
-  display: flex;
-  flex-flow: row nowrap;
-  height: 740px;
-  width: inherit;
-  border: 6px solid rgb(177, 177, 177);
-}
-
-#certificate {
-  display: none;
-  width: 1180px;
-  height: inherit;
-  background-color: white;
-}
-.left-side {
-  width: 25%;
+/* =============================================================================
+   Page Base — Dark Cosmic Theme
+============================================================================= */
+:root {
+    --bg:       #050510;
+    --bg-form:  rgba(255, 255, 255, 0.042);
+    --border:   rgba(255, 255, 255, 0.08);
+    --purple:   #667eea;
+    --violet:   #764ba2;
+    --text:     #ffffff;
+    --text-2:   #8888aa;
+    --grad:     linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --font-ui:  'Space Grotesk', 'Montserrat', sans-serif;
 }
 
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; padding: 0; }
+
+body {
+    font-family: var(--font-ui);
+    background: var(--bg);
+    min-height: 100vh;
+}
+
+/* Ambient orbs */
+.bg-orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(90px);
+    pointer-events: none;
+    z-index: 0;
+    animation: orbFloat 9s ease-in-out infinite;
+}
+.bg-orb-1 {
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(0,119,181,0.12) 0%, transparent 70%);
+    top: -100px; right: -100px;
+}
+.bg-orb-2 {
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(102,126,234,0.1) 0%, transparent 70%);
+    bottom: -80px; left: -80px;
+    animation-delay: -4s;
+}
+@keyframes orbFloat {
+    0%, 100% { transform: translateY(0)    scale(1); }
+    50%       { transform: translateY(-24px) scale(1.03); }
+}
+
+/* =============================================================================
+   Page Header
+============================================================================= */
+.form-page-header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 28px;
+    background: rgba(5,5,16,0.75);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+.back-link {
+    text-decoration: none;
+    color: #8888aa;
+    font-size: 13px;
+    font-weight: 500;
+    transition: color 0.2s;
+    letter-spacing: 0.2px;
+}
+.back-link:hover { color: #ffffff; }
+.form-page-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #ccccdd;
+    margin-left: auto;
+}
+.header-platform-icon { width: 22px; height: 22px; object-fit: contain; }
+
+/* =============================================================================
+   Container  (JS sets background: white when showing certificate)
+============================================================================= */
 .container {
-  display: flex;
-  flex-flow: column nowrap;
-  justify-content: center;
-  align-items: center;
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-flow: column nowrap;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 90px 20px 50px;
 }
 
-.left-side > img {
-  height: 740px;
-}
-.outer {
-  border: 20px solid white;
-}
-.light-br {
-  border: 3px solid rgba(177, 177, 177, 0.746);
-  padding: 4px;
-}
-.dark-br {
-  border: 15px solid rgba(135, 135, 135, 0.81);
-  padding: 8px;
-}
-.right-content {
-  margin-top: 90px;
-  margin-left: 20px;
-  width: 62%;
-  font-family: "Lato", sans-serif;
-  font-size: 18px;
-  color: #737373;
-  font-weight: 300;
-}
-
-#logo {
-  height: 24px;
-  margin-left: 9px;
-}
-#sign {
-  height: 67px;
-}
-
-.congrats,
-.course-name,
-.para,
-.authority,
-.certificate-id {
-  margin-left: 40px;
-}
-
-.congrats > h3 {
-  font-size: 23px;
-  font-weight: 300;
-  margin-top: 0px;
-}
-
-.congrats > h2 {
-  font-weight: 300;
-  margin-top: 3px;
-  margin-bottom: 0px;
-}
-.course-name {
-  color: #6e6f6e;
-  margin-top: 45px;
-}
-.course-name > h1 {
-  margin: 0;
-}
-.completion {
-  display: flex;
-  align-items: center;
-  color: #707071;
-}
-.completion > h3 {
-  margin-top: 5px;
-  margin-bottom: 0px;
-  font-size: 20px;
-  font-weight: 400;
-}
-
-.para > h2 {
-  margin-top: 30px;
-  color: #707071;
-  font-size: 17px;
-  font-weight: 400;
-}
-.authority {
-  margin-top: 15px;
-  font-size: 12.6px;
-
-  font-weight: 300;
-  display: flex;
-  color: #707071;
-  align-items: flex-end;
-}
-
-.vl {
-  border: 1px solid #d0d0d1;
-  height: 70px;
-}
-
-.part-1 > h3,
-.part-2 > h3 {
-  margin: 0;
-  font-size: 17px;
-  font-weight: 500;
-}
-.certificate-id {
-  margin-top: 140px;
-  font-size: 13px;
-}
-
-#clength {
-  margin-left: 11px;
-}
-
-/* Form's Designing */
-
+/* =============================================================================
+   Form Card
+============================================================================= */
 #form {
-  padding: 50px;
-  box-shadow: rgba(50, 50, 93, 0.25) 0px 50px 100px -20px,
-    rgba(0, 0, 0, 0.16) 0px 30px 60px -30px;
-  font-family: "Montserrat", sans-serif;
-  border-radius: 10px;
-  font-size: 20px;
-  background-color: white;
+    background: var(--bg-form);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 48px 44px;
+    width: 100%;
+    max-width: 480px;
+    box-shadow:
+        0 30px 60px rgba(0,0,0,0.5),
+        0 0 0 1px rgba(255,255,255,0.05),
+        inset 0 1px 0 rgba(255,255,255,0.06);
+    font-family: var(--font-ui);
+    font-size: 14px;
+    animation: fadeInUp 0.8s cubic-bezier(0.23,1,0.32,1) both;
+}
+.form-header { margin-bottom: 32px; }
+.form-header h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 6px;
+}
+.form-header p {
+    font-size: 13px;
+    color: var(--text-2);
+    font-weight: 400;
 }
 
-.first-name,
-.last-name,
-.date,
-.length,
-.course,
-.teacher {
-  margin-top: 30px;
-}
+/* =============================================================================
+   Input Groups
+============================================================================= */
+.input-row { margin-bottom: 20px; }
 
 label {
-  margin-top: 25px;
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    color: #9999bb;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    font-family: var(--font-ui);
 }
-
 input {
-  background-color: transparent;
-  border: none;
-  font-size: 18px;
-  width: 300px;
-  border-bottom: 1px solid rgba(128, 128, 128, 0.563);
-}
-#Generate,
-#download {
-  cursor: pointer;
-  color: white;
-  border: none;
-  border-radius: 6px;
-  font-family: "Montserrat", sans-serif;
-  width: 250px;
-  background-color: rgba(0, 0, 255, 0.496);
-  height: 50px;
-  transition: all 0.3s;
-}
-.btn {
-  margin-top: 25px;
-  display: flex;
-  justify-content: center;
-}
-.container {
-  display: flex;
-  flex-flow: column;
-  justify-content: center;
-  align-items: center;
-  height: 100vh;
-  background-color: #dbdbdbc3;
-}
-#download {
-  display: none;
-}
-
-#Generate:hover,
-#download:hover {
-  background-color: rgba(0, 0, 255, 0.694);
-}
-/* Media Queries */
-
-@media (max-width: 500px) {
-  #form {
+    width: 100%;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px;
+    padding: 11px 15px;
     font-size: 14px;
-    padding: 22px;
-  }
-  input {
-    font-size: 12px;
-  }
-  #download {
-    font-size: 40px;
-    height: 165px;
-  }
+    font-family: var(--font-ui);
+    color: #ffffff;
+    outline: none;
+    transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
+}
+input::placeholder { color: #444460; }
+input:focus {
+    border-color: rgba(0,119,181,0.6);
+    box-shadow: 0 0 0 3px rgba(0,119,181,0.14);
+    background: rgba(0,119,181,0.06);
+}
+
+/* =============================================================================
+   Generate Button — Premium gradient + shimmer
+============================================================================= */
+.btn {
+    margin-top: 28px;
+    display: flex;
+    justify-content: center;
+}
+#Generate {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    color: white;
+    border: none;
+    border-radius: 14px;
+    font-family: var(--font-ui);
+    font-size: 14px;
+    font-weight: 700;
+    width: 100%;
+    height: 52px;
+    background: linear-gradient(135deg, #0077b5 0%, #005f8d 100%);
+    box-shadow:
+        0 8px 24px rgba(0,119,181,0.4),
+        0 2px 8px rgba(0,0,0,0.3),
+        inset 0 1px 0 rgba(255,255,255,0.15);
+    transition: transform 0.2s, box-shadow 0.2s;
+    letter-spacing: 0.3px;
+}
+#Generate:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        0 14px 32px rgba(0,119,181,0.5),
+        0 2px 8px rgba(0,0,0,0.3),
+        inset 0 1px 0 rgba(255,255,255,0.15);
+}
+#Generate:active {
+    transform: translateY(1px);
+    box-shadow: 0 4px 12px rgba(0,119,181,0.3);
+}
+.btn-shimmer {
+    position: absolute;
+    top: 0; left: -100%;
+    width: 60%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.18), transparent);
+    transform: skewX(-20deg);
+    animation: shimmer 2.8s ease-in-out infinite;
+    pointer-events: none;
+}
+@keyframes shimmer {
+    0%   { left: -100%; }
+    55%  { left: 140%;  }
+    100% { left: 140%;  }
+}
+
+/* =============================================================================
+   Download Button
+============================================================================= */
+#download {
+    margin-top: 24px;
+    display: none;
+    cursor: pointer;
+    color: white;
+    border: 1px solid rgba(0,119,181,0.35);
+    border-radius: 12px;
+    font-family: var(--font-ui);
+    font-size: 14px;
+    font-weight: 600;
+    width: 240px;
+    height: 48px;
+    background: rgba(0,119,181,0.12);
+    transition: background 0.25s, border-color 0.25s;
+}
+#download:hover {
+    background: rgba(0,119,181,0.22);
+    border-color: rgba(0,119,181,0.6);
+}
+
+/* =============================================================================
+   Entrance animation
+============================================================================= */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0);    }
+}
+
+/* =============================================================================
+   Certificate Styles  —  DO NOT MODIFY (used for PDF export)
+============================================================================= */
+.main-content {
+    display: flex;
+    flex-flow: row nowrap;
+    height: 740px;
+    width: inherit;
+    border: 6px solid rgb(177, 177, 177);
+}
+#certificate {
+    display: none;
+    width: 1180px;
+    height: inherit;
+    background-color: white;
+}
+.left-side { width: 25%; }
+.left-side > img { height: 740px; }
+.outer { border: 20px solid white; }
+.light-br { border: 3px solid rgba(177, 177, 177, 0.746); padding: 4px; }
+.dark-br  { border: 15px solid rgba(135, 135, 135, 0.81); padding: 8px; }
+
+.right-content {
+    margin-top: 90px;
+    margin-left: 20px;
+    width: 62%;
+    font-family: "Lato", sans-serif;
+    font-size: 18px;
+    color: #737373;
+    font-weight: 300;
+}
+#logo  { height: 24px; margin-left: 9px; }
+#sign  { height: 67px; }
+
+.congrats, .course-name, .para, .authority, .certificate-id { margin-left: 40px; }
+.congrats > h3 { font-size: 23px; font-weight: 300; margin-top: 0; }
+.congrats > h2 { font-weight: 300; margin-top: 3px; margin-bottom: 0; }
+.course-name   { color: #6e6f6e; margin-top: 45px; }
+.course-name > h1 { margin: 0; }
+.completion    { display: flex; align-items: center; color: #707071; }
+.completion > h3 { margin-top: 5px; margin-bottom: 0; font-size: 20px; font-weight: 400; }
+.para > h2     { margin-top: 30px; color: #707071; font-size: 17px; font-weight: 400; }
+.authority     { margin-top: 15px; font-size: 12.6px; font-weight: 300; display: flex; color: #707071; align-items: flex-end; }
+.vl            { border: 1px solid #d0d0d1; height: 70px; }
+.part-1 > h3, .part-2 > h3 { margin: 0; font-size: 17px; font-weight: 500; }
+.certificate-id { margin-top: 140px; font-size: 13px; }
+#clength       { margin-left: 11px; }
+
+/* =============================================================================
+   Responsive
+============================================================================= */
+@media (max-width: 500px) {
+    #form  { padding: 32px 20px; }
+    input  { font-size: 13px; }
+    #download { font-size: 40px; height: 165px; }
 }

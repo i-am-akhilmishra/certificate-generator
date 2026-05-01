@@ -9,46 +9,59 @@
     <link rel="stylesheet" href="css/linkedin.css">
     <link rel="icon" type="image/x-icon" href="img/linkedin.png">
 
-    <!-- Font -->
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lato&display=swap" rel="stylesheet">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Lato&family=Montserrat:wght@600&display=swap" rel="stylesheet">
 
 </head>
 
 <body>
+    <!-- Ambient orbs -->
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+
+    <!-- Page header -->
+    <header class="form-page-header">
+        <a href="index.html" class="back-link">← Back</a>
+        <div class="form-page-title">
+            <img src="img/linkedin.png" alt="" class="header-platform-icon">
+            <span>LinkedIn Certificate</span>
+        </div>
+    </header>
+
     <div class="container">
         <form action="#" id="form">
-            <div class="first-name">
-                <label for="fname"> First Name: <br>
-                    <input type="text" name="fname" id="fname">
-                </label>
+            <div class="form-header">
+                <h2>Certificate Details</h2>
+                <p>Fill in the information below to generate your certificate</p>
             </div>
-            <div class="last-name">
-                <label for="lname"> Last Name: <br>
-                    <input type="text" name="lname" id="lname">
-                </label>
+
+            <div class="first-name input-row">
+                <label for="fname">First Name</label>
+                <input type="text" name="fname" id="fname" placeholder="John">
             </div>
-            <div class="date">
-                <label for="date"> Date of Completion: <br>
-                    <input type="text" name="date" id="date" placeholder="Example: Jan 25, 2000">
-                </label>
+            <div class="last-name input-row">
+                <label for="lname">Last Name</label>
+                <input type="text" name="lname" id="lname" placeholder="Doe">
             </div>
-            <div class="length">
-                <label for="length"> Length of Course: <br>
-                    <input type="text" name="length" id="length" placeholder="Example: 1 hour 30 minutes">
-                </label>
+            <div class="date input-row">
+                <label for="date">Date of Completion</label>
+                <input type="text" name="date" id="date" placeholder="Jan 25, 2024">
             </div>
-            <div class="course">
-                <label for="course"> Course Name: <br>
-                    <input type="text" name="course" id="course">
-                </label>
+            <div class="length input-row">
+                <label for="length">Length of Course</label>
+                <input type="text" name="length" id="length" placeholder="1 hour 30 minutes">
+            </div>
+            <div class="course input-row">
+                <label for="course">Course Name</label>
+                <input type="text" name="course" id="course" placeholder="e.g. MySQL Installation and Certification">
             </div>
             <div class="btn">
-                <button id="Generate" type="submit">Generate</button>
+                <button id="Generate" type="submit">
+                    <span>Generate Certificate</span>
+                    <span class="btn-shimmer"></span>
+                </button>
             </div>
         </form>
 
@@ -100,12 +113,10 @@
                 </div>
             </div> -->
         </div>
-        <button id="download">Download PDF</button>
+        <button id="download">⬇ Download PDF</button>
     </div>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <script src="js/linkedin.js"></script>
-
-
 </body>
 
 </html>

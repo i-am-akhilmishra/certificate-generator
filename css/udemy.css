@@ -1,197 +1,342 @@
-/* Certificate Designing */
+/* =============================================================================
+   Page Base — Dark Cosmic Theme
+============================================================================= */
+:root {
+    --bg:       #050510;
+    --bg-form:  rgba(255, 255, 255, 0.042);
+    --border:   rgba(255, 255, 255, 0.08);
+    --purple:   #667eea;
+    --violet:   #764ba2;
+    --text:     #ffffff;
+    --text-2:   #8888aa;
+    --grad:     linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --font-ui:  'Space Grotesk', 'Montserrat', sans-serif;
+}
 
-* {
-  margin: 0;
-  padding: 0;
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; padding: 0; }
+
+body {
+    font-family: var(--font-ui);
+    background: var(--bg);
+    min-height: 100vh;
+}
+
+/* Ambient orbs */
+.bg-orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(90px);
+    pointer-events: none;
+    z-index: 0;
+    animation: orbFloat 9s ease-in-out infinite;
+}
+.bg-orb-1 {
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(102,126,234,0.13) 0%, transparent 70%);
+    top: -100px; right: -100px;
+}
+.bg-orb-2 {
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(118,75,162,0.1) 0%, transparent 70%);
+    bottom: -80px; left: -80px;
+    animation-delay: -4s;
+}
+@keyframes orbFloat {
+    0%, 100% { transform: translateY(0)    scale(1); }
+    50%       { transform: translateY(-24px) scale(1.03); }
+}
+
+/* =============================================================================
+   Page Header
+============================================================================= */
+.form-page-header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 28px;
+    background: rgba(5,5,16,0.75);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+.back-link {
+    text-decoration: none;
+    color: #8888aa;
+    font-size: 13px;
+    font-weight: 500;
+    transition: color 0.2s;
+    letter-spacing: 0.2px;
+}
+.back-link:hover { color: #ffffff; }
+.form-page-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #ccccdd;
+    margin-left: auto;
+}
+.header-platform-icon { width: 22px; height: 22px; object-fit: contain; }
+
+/* =============================================================================
+   Container  (JS sets background: white when showing certificate)
+============================================================================= */
+.container {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-flow: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 90px 20px 50px;
+}
+
+/* =============================================================================
+   Form Card
+============================================================================= */
+#form {
+    background: var(--bg-form);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 48px 44px;
+    width: 100%;
+    max-width: 480px;
+    box-shadow:
+        0 30px 60px rgba(0,0,0,0.5),
+        0 0 0 1px rgba(255,255,255,0.05),
+        inset 0 1px 0 rgba(255,255,255,0.06);
+    font-family: var(--font-ui);
+    font-size: 14px;
+    animation: fadeInUp 0.8s cubic-bezier(0.23,1,0.32,1) both;
+}
+.form-header { margin-bottom: 32px; }
+.form-header h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 6px;
+}
+.form-header p {
+    font-size: 13px;
+    color: var(--text-2);
+    font-weight: 400;
+}
+
+/* =============================================================================
+   Input Groups
+============================================================================= */
+.input-row { margin-bottom: 20px; }
+
+label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    color: #9999bb;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    font-family: var(--font-ui);
+}
+.hint {
+    color: #555577;
+    text-transform: none;
+    font-weight: 400;
+    letter-spacing: 0;
+}
+input, #course {
+    width: 100%;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px;
+    padding: 11px 15px;
+    font-size: 14px;
+    font-family: var(--font-ui);
+    color: #ffffff;
+    outline: none;
+    transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
+}
+input::placeholder, #course::placeholder { color: #444460; }
+input:focus, #course:focus {
+    border-color: rgba(102,126,234,0.55);
+    box-shadow: 0 0 0 3px rgba(102,126,234,0.12);
+    background: rgba(102,126,234,0.06);
+}
+#course {
+    resize: vertical;
+    min-height: 60px;
+    margin-top: 0;
+    padding: 11px 15px;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+/* =============================================================================
+   Generate Button — Premium gradient + shimmer
+============================================================================= */
+.btn {
+    margin-top: 28px;
+    display: flex;
+    justify-content: center;
+}
+#Generate {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    color: white;
+    border: none;
+    border-radius: 14px;
+    font-family: var(--font-ui);
+    font-size: 14px;
+    font-weight: 700;
+    width: 100%;
+    height: 52px;
+    background: var(--grad);
+    box-shadow:
+        0 8px 24px rgba(102,126,234,0.38),
+        0 2px 8px rgba(0,0,0,0.3),
+        inset 0 1px 0 rgba(255,255,255,0.15);
+    transition: transform 0.2s, box-shadow 0.2s;
+    letter-spacing: 0.3px;
+}
+#Generate:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        0 14px 32px rgba(102,126,234,0.48),
+        0 2px 8px rgba(0,0,0,0.3),
+        inset 0 1px 0 rgba(255,255,255,0.15);
+}
+#Generate:active {
+    transform: translateY(1px);
+    box-shadow: 0 4px 12px rgba(102,126,234,0.3);
+}
+.btn-shimmer {
+    position: absolute;
+    top: 0; left: -100%;
+    width: 60%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.18), transparent);
+    transform: skewX(-20deg);
+    animation: shimmer 2.8s ease-in-out infinite;
+    pointer-events: none;
+}
+@keyframes shimmer {
+    0%   { left: -100%; }
+    55%  { left: 140%;  }
+    100% { left: 140%;  }
+}
+
+/* =============================================================================
+   Download Button
+============================================================================= */
+#download {
+    margin-top: 24px;
+    display: none;
+    cursor: pointer;
+    color: white;
+    border: 1px solid rgba(102,126,234,0.35);
+    border-radius: 12px;
+    font-family: var(--font-ui);
+    font-size: 14px;
+    font-weight: 600;
+    width: 240px;
+    height: 48px;
+    background: rgba(102,126,234,0.12);
+    transition: background 0.25s, border-color 0.25s;
+}
+#download:hover {
+    background: rgba(102,126,234,0.22);
+    border-color: rgba(102,126,234,0.6);
+}
+
+/* =============================================================================
+   Entrance animation
+============================================================================= */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0);    }
+}
+
+/* =============================================================================
+   Certificate Styles  —  DO NOT MODIFY (used for PDF export)
+============================================================================= */
+#certificate {
+    display: none;
+    flex-direction: column;
+    padding: 60px;
+    padding-top: 20px;
+    padding-bottom: 40px;
+    height: fit-content;
+    width: 1280px;
 }
 
 #course-name {
-  font-family: " Arno Pro Display ", "Times New Roman", Times, serif;
-  /* src: url("../font/ArnoPro-BoldDisplay.otf"); */
-  font-weight: bold;
-  font-size: 80px;
-  margin-top: 12px;
-  color: rgb(28, 28, 28);
-}
-
-#certificate {
-  display: none;
-  flex-direction: column;
-  padding: 60px;
-  padding-top: 20px;
-  padding-bottom: 40px;
-  height: fit-content;
-  width: 1280px;
-  /* background-color: rgba(200, 194, 194, 0.073); */
-}
-
-.container {
-  display: flex;
-  flex-flow: column;
-  justify-content: center;
-  align-items: center;
-  height: 100vh;
-  background-color: #dbdbdbc3;
+    font-family: "Arno Pro Display", "Times New Roman", Times, serif;
+    font-weight: bold;
+    font-size: 80px;
+    margin-top: 12px;
+    color: rgb(28,28,28);
 }
 
 .logo {
-  display: flex;
-  align-items: center;
-  width: auto;
+    display: flex;
+    align-items: center;
+    width: auto;
 }
-
 .right-side {
-  font-size: 14px;
-  font-family: "DistrictProW01-Medium", sans-serif;
-  color: rgba(107, 107, 107, 0.879);
-  text-align: right;
-  padding-left: 620px;
+    font-size: 14px;
+    font-family: "DistrictProW01-Medium", sans-serif;
+    color: rgba(107,107,107,0.879);
+    text-align: right;
+    padding-left: 620px;
 }
-.right-side > div {
-  margin-top: 10px;
-}
-#udemy-logo {
-  height: 120px;
-}
+.right-side > div { margin-top: 10px; }
+#udemy-logo { height: 120px; }
 
 .content {
-  font-family: "Montserrat", sans-serif;
-  font-weight: bolder;
-  margin-top: 70px;
+    font-family: "Montserrat", sans-serif;
+    font-weight: bolder;
+    margin-top: 70px;
 }
-
-.content > h4,
-.user > h4 {
-  font-family: "DistrictProW01-Medium", sans-serif;
-  font-weight: 400;
-  font-size: 20px;
-  margin-top: 18px;
+.content > h4, .user > h4 {
+    font-family: "DistrictProW01-Medium", sans-serif;
+    font-weight: 400;
+    font-size: 20px;
+    margin-top: 18px;
+    color: #444;
 }
-
 .content > h3 {
-  color: rgba(100, 100, 100, 0.899);
-  letter-spacing: 1.5px;
+    color: rgba(100,100,100,0.899);
+    letter-spacing: 1.5px;
 }
-
-.content > h1 {
-  margin: 0;
+.content > h4 > b, .user > h4 > b {
+    font-family: "Poppins", sans-serif;
+    color: rgb(28,28,28);
+    font-size: 20px;
 }
-
-.content > h4 > b,
-.user > h4 > b {
-  font-family: "Poppins", sans-serif;
-  color: rgb(28, 28, 28);
-  font-size: 20px;
-}
-
 .user > h1 {
-  font-size: 42px;
-  font-family: "Poppins", sans-serif;
-  color: rgb(28, 28, 28);
-  font-weight: bolder;
+    font-size: 42px;
+    font-family: "Poppins", sans-serif;
+    color: rgb(28,28,28);
+    font-weight: bolder;
 }
+.user { margin-top: 170px; }
+.user > h4 { margin: 0; }
 
-.user {
-  margin-top: 170px;
+/* =============================================================================
+   Responsive
+============================================================================= */
+@media (max-width: 500px) {
+    #form { padding: 32px 20px; }
+    input, #course { font-size: 13px; }
 }
-
-.user > h4 {
-  margin: 0;
-}
-
-#download {
-  margin-top: 20px;
-  display: none;
-}
-
-.btn {
-  margin-top: 25px;
-  display: flex;
-  justify-content: center;
-}
-
-#Generate,
-#download {
-  cursor: pointer;
-  color: white;
-  border: none;
-  border-radius: 6px;
-  font-family: "Montserrat", sans-serif;
-  width: 250px;
-  background-color: rgba(0, 0, 255, 0.496);
-  height: 50px;
-  transition: all 0.3s;
-}
-
-#Generate:hover,
-#download:hover {
-  background-color: rgba(0, 0, 255, 0.694);
-}
-
-.alert > strong {
-  color: red;
-  background-color: transparent;
-}
-.alert-warning {
-  --bs-alert-color: #664d03;
-  --bs-alert-bg: #fff3cdb5;
-  --bs-alert-border-color: #ffecb500;
-}
-
-/* Media Queries */
 
 @media (max-width: 500px) {
-  #form {
-    font-size: 14px;
-    padding: 22px;
-  }
-  input {
-    font-size: 12px;
-  }
-  #download {
-    font-size: 40px;
-    height: 165px;
-  }
-}
-
-/* Here Comes the form's designing */
-
-#form {
-  padding: 50px;
-  box-shadow: rgba(50, 50, 93, 0.25) 0px 50px 100px -20px,
-    rgba(0, 0, 0, 0.16) 0px 30px 60px -30px;
-  font-family: "Montserrat", sans-serif;
-  border-radius: 10px;
-  font-size: 20px;
-  background-color: white;
-}
-
-.first-name,
-.last-name,
-.date,
-.length,
-.course,
-.teacher {
-  margin-top: 30px;
-}
-
-#course {
-  margin-top: 15px;
-  font-size: 20px;
-  font-family: sans-serif;
-  padding: 10px;
-  border: 1px solid rgba(128, 128, 128, 0.563);
-  outline: none;
-}
-
-label {
-  margin-top: 25px;
-}
-
-input {
-  background-color: transparent;
-  border: none;
-  font-size: 18px;
-  width: 300px;
-  border-bottom: 1px solid rgba(128, 128, 128, 0.563);
+    #Generate { font-size: 40px; height: 165px; }
+    #download  { font-size: 40px; height: 165px; }
 }

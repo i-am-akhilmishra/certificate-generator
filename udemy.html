@@ -6,6 +6,10 @@
     <title>Udemy Certificate Generator</title>
     <link rel="stylesheet" href="css/udemy.css" />
     <link rel="icon" type="image/x-icon" href="img/udemy.png" />
+    <!-- Premium UI Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
     <!-- Font -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -45,51 +49,56 @@
   </head>
 
   <body>
+    <!-- Ambient orbs -->
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+
+    <!-- Page header -->
+    <header class="form-page-header">
+      <a href="index.html" class="back-link">← Back</a>
+      <div class="form-page-title">
+        <img src="img/udemy.png" alt="" class="header-platform-icon">
+        <span>Udemy Certificate</span>
+      </div>
+    </header>
+
     <div class="container">
       <form action="#" id="form">
-        <div class="first-name">
-          <label for="fname">
-            First Name: <br />
-            <input type="text" name="fname" id="fname" required/>
-          </label>
-        </div>
-        <div class="last-name">
-          <label for="lname">
-            Last Name: <br />
-            <input type="text" name="lname" id="lname" required/>
-          </label>
-        </div>
-        <div class="date">
-          <label for="date">
-            Date of Completion: <br />
-            <input
-              type="text"
-              name="date"
-              id="date"
-              placeholder="Example: Jan. 25, 2000" required
-            />
-          </label>
-        </div>
-        <div class="length">
-          <label for="length">
-            Length of Course: <br />
-            <input type="number" name="length" id="length" required/>
-          </label>
-        </div>
-        <div class="course">
-          <label for="course">Course Name:</label>
-          <br />
-          <textarea name="course" id="course" rows="2" cols="28" required></textarea>
+        <div class="form-header">
+          <h2>Certificate Details</h2>
+          <p>Fill in the information below to generate your certificate</p>
         </div>
 
-        <div class="teacher">
-          <label for="teacher">
-            Instructor's Name: <br />
-            <input type="text" name="teacher" id="teacher" required/>
-          </label>
+        <div class="first-name input-row">
+          <label for="fname">First Name</label>
+          <input type="text" name="fname" id="fname" placeholder="John" required />
         </div>
+        <div class="last-name input-row">
+          <label for="lname">Last Name</label>
+          <input type="text" name="lname" id="lname" placeholder="Doe" required />
+        </div>
+        <div class="date input-row">
+          <label for="date">Date of Completion</label>
+          <input type="text" name="date" id="date" placeholder="Jan. 25, 2024" required />
+        </div>
+        <div class="length input-row">
+          <label for="length">Course Length <span class="hint">(hours)</span></label>
+          <input type="number" name="length" id="length" placeholder="12" required />
+        </div>
+        <div class="course input-row">
+          <label for="course">Course Name</label>
+          <textarea name="course" id="course" rows="2" placeholder="e.g. The Complete JavaScript Bootcamp" required></textarea>
+        </div>
+        <div class="teacher input-row">
+          <label for="teacher">Instructor's Name</label>
+          <input type="text" name="teacher" id="teacher" placeholder="Jane Smith" required />
+        </div>
+
         <div class="btn">
-          <button id="Generate" type="submit">Generate</button>
+          <button id="Generate" type="submit">
+            <span>Generate Certificate</span>
+            <span class="btn-shimmer"></span>
+          </button>
         </div>
       </form>
 
@@ -113,25 +122,10 @@
                 <h4>Length &nbsp;<b>4 total hours</b></h4>
             </div> -->
       </div>
-      <button id="download">Download PDF</button>
+      <button id="download">⬇ Download PDF</button>
     </div>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <script src="js/udemy.js"></script>
-    <script>
-        // Check if the site is opened on a mobile device
-        function isMobileDevice() {
-          return (
-            typeof window.orientation !== "undefined" ||
-            navigator.userAgent.indexOf("IEMobile") !== -1
-          );
-        }
-      
-        // Show alert if the site is opened on a mobile device
-        if (isMobileDevice()) {
-          alert("This site is best viewed on a desktop or laptop.");
-        }
-      </script>
-      
   </body>
 </html>

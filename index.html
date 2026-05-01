@@ -5,46 +5,84 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Certificate Generator</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0-beta1/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-0evHe/X+R7YkIZDRvuzKMRqM+OrBnVFBL6DOitfPri4tjfHxaWutUpFmBp4vmVor" crossorigin="anonymous">
     <link rel="stylesheet" href="css/style.css">
-    <!-- Font -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet">
     <link rel="icon" type="image/x-icon" href="img/icon.png">
 </head>
 
 <body>
-    <video id="background-video" autoplay loop muted poster="img/BG.mp4">
-        <source src="img/BG.mp4" type="video/mp4">
-    </video>
-    <div class="alert alert-warning alert-dismissible fade show" role="alert">
-        <strong>Important!</strong> This website is made for fun purpose only. Please don't use these generated
-        certificates in your professional work.
-        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+
+    <!-- Constellation particle canvas -->
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- Ambient glow orbs -->
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <!-- Disclaimer banner -->
+    <div class="disclaimer-banner" id="disclaimer">
+        <span>⚠️ <strong>For fun only.</strong> Do not use these certificates professionally.</span>
+        <button class="dismiss-btn" onclick="document.getElementById('disclaimer').style.display='none'">✕</button>
     </div>
-    <div class="container">
-        <div class="enter">
-            <h1>Hey! Welcome to Certificate Generator</h1>
-            <h3>Please select an Online Learning Platform 👇🏻 </h3>
-            <div class="dropdown">
-                <a class="btn btn-secondary dropdown-toggle" href="#" role="button" id="dropdownMenuLink"
-                    data-bs-toggle="dropdown" aria-expanded="false">
-                    Select
-                </a>
 
-                <ul class="dropdown-menu" aria-labelledby="dropdownMenuLink">
-                    <li><a class="dropdown-item" href="udemy.html" target="_blank">Udemy</a></li>
-                    <li><a class="dropdown-item" href="linkedin.html" target="_blank">LinkedIn Learning</a></li>
+    <!-- Hero section -->
+    <main class="main-container">
+        <div class="hero-wrapper" id="heroCard">
+            <div class="hero-card">
 
-                </ul>
+                <div class="badge">
+                    <span class="badge-dot"></span>
+                    Certificate Generator
+                </div>
+
+                <h1 class="hero-title">
+                    Generate Your<br>
+                    <span class="gradient-text">Certificate</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Choose your learning platform and create a stunning certificate in seconds.
+                </p>
+
+                <div class="platform-grid">
+
+                    <a href="udemy.html" target="_blank" class="platform-card udemy-card">
+                        <div class="platform-card-inner">
+                            <div class="platform-icon udemy-icon">
+                                <img src="img/udemy.png" alt="Udemy">
+                            </div>
+                            <div class="platform-info">
+                                <h3>Udemy</h3>
+                                <p>Course completion certificate</p>
+                            </div>
+                            <div class="platform-arrow">→</div>
+                        </div>
+                        <div class="card-glow udemy-glow"></div>
+                    </a>
+
+                    <a href="linkedin.html" target="_blank" class="platform-card linkedin-card">
+                        <div class="platform-card-inner">
+                            <div class="platform-icon linkedin-icon">
+                                <img src="img/linkedin.png" alt="LinkedIn">
+                            </div>
+                            <div class="platform-info">
+                                <h3>LinkedIn Learning</h3>
+                                <p>Professional course certificate</p>
+                            </div>
+                            <div class="platform-arrow">→</div>
+                        </div>
+                        <div class="card-glow linkedin-glow"></div>
+                    </a>
+
+                </div>
             </div>
         </div>
-    </div>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0-beta1/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-pprn3073KE6tl6bjs2QrFaJGz5/SUsLqktiwsUTF55Jfv3qYSDhgCecCxMW52nD2"
-        crossorigin="anonymous"></script>
+    </main>
+
+    <script src="js/particles.js"></script>
+    <script src="js/main.js"></script>
 </body>
 
 </html>

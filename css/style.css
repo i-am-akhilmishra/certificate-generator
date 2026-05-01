@@ -1,95 +1,309 @@
-* {
-  color: white;
+/* =============================================================================
+   Design System — Cosmic Dark Theme
+============================================================================= */
+:root {
+    --bg:          #050510;
+    --bg-card:     rgba(255, 255, 255, 0.042);
+    --border:      rgba(255, 255, 255, 0.08);
+    --purple:      #667eea;
+    --violet:      #764ba2;
+    --cyan:        #00d4ff;
+    --udemy:       #a435f0;
+    --linkedin:    #0077b5;
+    --grad:        linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --text:        #ffffff;
+    --text-2:      #8888aa;
+    --text-3:      #44445a;
+    --font-body:   'Space Grotesk', sans-serif;
+    --font-display:'Playfair Display', serif;
+    --r-card:      24px;
+    --r-platform:  18px;
 }
 
-.btn {
-  background-color: transparent;
-  color: black;
-  width: 50%;
-  margin-top: 25px;
-  background: rgba(255, 255, 255, 0.15);
-  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
-  backdrop-filter: blur(5.5px);
-  -webkit-backdrop-filter: blur(5.5px);
-  border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
 }
 
-h1 {
-  text-shadow: 2px 2px 2px rgba(0, 0, 0, 0.35);
+/* =============================================================================
+   Particle Canvas
+============================================================================= */
+#particle-canvas {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
 }
 
-h3 {
-  margin-top: 25px;
-  text-shadow: 2px 2px 2px rgba(0, 0, 0, 0.35);
+/* =============================================================================
+   Ambient Orbs
+============================================================================= */
+.orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(90px);
+    pointer-events: none;
+    z-index: 0;
+    animation: orbFloat 9s ease-in-out infinite;
+}
+.orb-1 {
+    width: 520px; height: 520px;
+    background: radial-gradient(circle, rgba(102,126,234,0.15) 0%, transparent 70%);
+    top: -130px; right: -130px;
+}
+.orb-2 {
+    width: 420px; height: 420px;
+    background: radial-gradient(circle, rgba(118,75,162,0.12) 0%, transparent 70%);
+    bottom: -100px; left: -100px;
+    animation-delay: -4s;
+}
+.orb-3 {
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(0,212,255,0.07) 0%, transparent 70%);
+    top: 42%; left: 42%;
+    animation-delay: -7s;
+}
+@keyframes orbFloat {
+    0%, 100% { transform: translateY(0)    scale(1); }
+    50%       { transform: translateY(-28px) scale(1.04); }
 }
 
-.dropdown-menu {
-  width: 50%;
-  text-align: center;
-  background: rgba(255, 255, 255, 0.15);
-  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
-  backdrop-filter: blur(5.5px);
-  -webkit-backdrop-filter: blur(5.5px);
-  border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
+/* =============================================================================
+   Disclaimer Banner
+============================================================================= */
+.disclaimer-banner {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 9px 24px;
+    background: rgba(255, 193, 7, 0.09);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(255, 193, 7, 0.18);
+    font-size: 13px;
+    color: #ffd580;
+    font-weight: 500;
+    letter-spacing: 0.2px;
+}
+.disclaimer-banner strong { color: #ffcc02; }
+.dismiss-btn {
+    background: none;
+    border: none;
+    color: #ffd580;
+    cursor: pointer;
+    font-size: 15px;
+    padding: 2px 8px;
+    margin-left: auto;
+    opacity: 0.6;
+    transition: opacity 0.2s;
+}
+.dismiss-btn:hover { opacity: 1; }
+
+/* =============================================================================
+   Layout
+============================================================================= */
+.main-container {
+    position: relative;
+    z-index: 10;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 90px 20px 50px;
 }
 
-.dropdown-item {
-  white-space: pre-wrap;
+/* =============================================================================
+   Hero Card  — 3D Tilt Target
+============================================================================= */
+.hero-wrapper {
+    width: 100%;
+    max-width: 560px;
+    perspective: 1200px;
 }
 
-.enter {
-  font-family: "Montserrat", sans-serif;
-  border-radius: 8px;
-  padding: 100px;
-  text-align: center;
-  background: rgba(255, 255, 255, 0.15);
-  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
-  backdrop-filter: blur(5.5px);
-  -webkit-backdrop-filter: blur(5.5px);
-  border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
+.hero-card {
+    background: var(--bg-card);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    border: 1px solid var(--border);
+    border-radius: var(--r-card);
+    padding: 56px 48px;
+    box-shadow:
+        0 32px 64px rgba(0,0,0,0.55),
+        0 0 0 1px rgba(255,255,255,0.05),
+        inset 0 1px 0 rgba(255,255,255,0.07);
+    transform-style: preserve-3d;
+    position: relative;
+    overflow: hidden;
+    animation: fadeInUp 0.9s cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+.hero-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(102,126,234,0.05), rgba(118,75,162,0.05));
+    opacity: 0;
+    transition: opacity 0.4s;
+    pointer-events: none;
+    border-radius: var(--r-card);
+}
+.hero-wrapper:hover .hero-card::before { opacity: 1; }
+
+/* =============================================================================
+   Badge
+============================================================================= */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(102,126,234,0.12);
+    border: 1px solid rgba(102,126,234,0.28);
+    border-radius: 100px;
+    padding: 5px 14px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #a0b4ff;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+}
+.badge-dot {
+    width: 7px; height: 7px;
+    background: var(--purple);
+    border-radius: 50%;
+    box-shadow: 0 0 8px var(--purple);
+    animation: pulseDot 2.2s ease-in-out infinite;
+}
+@keyframes pulseDot {
+    0%, 100% { box-shadow: 0 0 8px var(--purple); }
+    50%       { box-shadow: 0 0 18px var(--purple), 0 0 30px rgba(102,126,234,0.35); }
 }
 
-.container {
-  height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+/* =============================================================================
+   Typography
+============================================================================= */
+.hero-title {
+    font-family: var(--font-display);
+    font-size: 50px;
+    font-weight: 900;
+    line-height: 1.08;
+    margin-bottom: 16px;
+    letter-spacing: -0.5px;
+    color: var(--text);
+}
+.gradient-text {
+    background: var(--grad);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+.hero-subtitle {
+    font-size: 15px;
+    color: var(--text-2);
+    line-height: 1.65;
+    margin-bottom: 40px;
+    font-weight: 400;
 }
 
-#background-video {
-  width: 100vw;
-  height: 100vh;
-  object-fit: cover;
-  position: fixed;
-  opacity: 0.8;
-  left: 0;
-  right: 0;
-  top: 0;
-  bottom: 0;
-  z-index: -1;
+/* =============================================================================
+   Platform Cards
+============================================================================= */
+.platform-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.platform-card {
+    position: relative;
+    display: block;
+    text-decoration: none;
+    border-radius: var(--r-platform);
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,0.025);
+    overflow: hidden;
+    transition:
+        transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+        border-color 0.3s,
+        box-shadow 0.3s;
+}
+.platform-card:hover         { transform: translateY(-5px) scale(1.015); }
+.udemy-card:hover {
+    border-color: rgba(164,53,240,0.5);
+    box-shadow: 0 12px 40px rgba(164,53,240,0.22), 0 0 0 1px rgba(164,53,240,0.12);
+}
+.linkedin-card:hover {
+    border-color: rgba(0,119,181,0.5);
+    box-shadow: 0 12px 40px rgba(0,119,181,0.22), 0 0 0 1px rgba(0,119,181,0.12);
 }
 
-.alert > strong {
-  color: red;
-  background-color: transparent;
+.platform-card-inner {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 22px;
+    position: relative;
+    z-index: 1;
 }
-.alert-warning {
-  --bs-alert-color: #664d03;
-  --bs-alert-bg: #fff3cdb5;
-  --bs-alert-border-color: #ffecb500;
+.platform-icon {
+    width: 48px; height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 13px;
+    background: rgba(255,255,255,0.06);
+    flex-shrink: 0;
 }
-/* Media Queries */
+.platform-icon img { width: 28px; height: 28px; object-fit: contain; }
 
-@media (max-width: 500px) {
-  .enter > h1,
-  .enter > h3 {
-    font-size: 20px;
-  }
+.platform-info { flex: 1; }
+.platform-info h3 {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 3px;
+}
+.platform-info p { font-size: 12px; color: var(--text-2); }
 
-  .btn {
-    width: 85%;
-  }
+.platform-arrow {
+    font-size: 18px;
+    color: var(--text-3);
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+.platform-card:hover .platform-arrow { transform: translateX(5px); color: var(--text-2); }
+
+/* Glow overlays */
+.card-glow {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.35s;
+    pointer-events: none;
+}
+.udemy-glow    { background: radial-gradient(circle at 15% 50%, rgba(164,53,240,0.09) 0%, transparent 65%); }
+.linkedin-glow { background: radial-gradient(circle at 15% 50%, rgba(0,119,181,0.09) 0%, transparent 65%); }
+.platform-card:hover .card-glow { opacity: 1; }
+
+/* =============================================================================
+   Entrance Animation
+============================================================================= */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(32px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* =============================================================================
+   Responsive
+============================================================================= */
+@media (max-width: 600px) {
+    .hero-card  { padding: 36px 24px; }
+    .hero-title { font-size: 38px; }
 }
